@@ -19,12 +19,12 @@ User ──► TEE Enclave (hardware-isolated, operator sees nothing)
            ▼
          Enclave signs attestation with enclave-held key
            │  (key never leaves the TEE)
-           ▼
-         Attestation written to on-chain registry
+           ├──► Commitment written to on-chain registry
+           └──► Leaf preimage returned to user (private receipt)
 
   ── later ──
 
-User generates ZK proof locally:
+User generates ZK proof locally (using their receipt + Merkle path):
   "I know a leaf in the KYC tree such that:
     - it has not expired
     - attribute X is true (e.g. age >= 18)"
